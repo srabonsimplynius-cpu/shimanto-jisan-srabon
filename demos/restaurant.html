@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Bistro Dhaka · Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#1a120d;--card:#241a13;--gold:#e8b25c;--ink:#f6ede1;--muted:#bba893}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}body{background:var(--bg);color:var(--ink);font:16px/1.6 'DM Sans',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Fraunces',serif;line-height:1.05}a{color:inherit;text-decoration:none}
+.demo{position:fixed;top:0;left:0;right:0;z-index:50;background:#e8b25c;color:#1a120d;text-align:center;font-size:13px;font-weight:700;padding:6px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:46px 6vw 20px}
+nav b{font-family:'Fraunces';font-size:26px}nav b i{color:var(--gold)}
+nav a.btn{padding:11px 22px;border:1px solid var(--gold);border-radius:100px;color:var(--gold);font-weight:700;font-size:14px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:40px 6vw 80px}
+.hero h1{font-size:clamp(46px,7vw,96px)}.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{color:var(--muted);font-size:19px;margin:22px 0 30px;max-width:460px}
+.cta{display:inline-flex;padding:16px 28px;border-radius:100px;background:var(--gold);color:#1a120d;font-weight:700}
+.plate{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#3a2a1e 0 38%,#f3e9da 39% 62%,#d9cbb6 63% 66%,transparent 67%);position:relative;animation:spin 40s linear infinite;max-width:460px;justify-self:center;width:100%}
+.plate::before{content:'';position:absolute;inset:26%;border-radius:50%;background:radial-gradient(circle at 40% 40%,#ffcf7a,#d1662b 45%,#7a2e12 75%);box-shadow:0 0 0 10px rgba(122,46,18,.15)}
+.plate::after{content:'';position:absolute;inset:34% 30% 42% 44%;border-radius:50%;background:#4e8a3a;box-shadow:-40px 30px 0 -4px #4e8a3a,20px 50px 0 -6px #6fae4f}
+@keyframes spin{to{transform:rotate(360deg)}}
+.menu{padding:80px 6vw}.menu h2{font-size:clamp(36px,5vw,60px);margin-bottom:30px}
+.tabs{display:flex;gap:10px;margin-bottom:26px;flex-wrap:wrap}.tabs button{padding:10px 20px;border-radius:100px;border:1px solid #4a3828;background:none;color:var(--muted);font:500 15px 'DM Sans';cursor:pointer}
+.tabs button.on{background:var(--gold);color:#1a120d;border-color:var(--gold)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.item{background:var(--card);border-radius:20px;padding:22px;display:flex;justify-content:space-between;gap:14px;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.item h3{font-size:22px}.item p{color:var(--muted);font-size:14px}.item b{color:var(--gold);white-space:nowrap;font-size:18px}
+.chat{position:fixed;right:18px;bottom:18px;width:min(330px,calc(100% - 36px));background:#2b2017;border:1px solid #4a3828;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -20px #000}
+.chat h4{padding:14px 18px;background:var(--gold);color:#1a120d;font-size:15px}
+.log{height:170px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.log div{padding:9px 13px;border-radius:14px;max-width:88%}.log .b{background:#3a2b1f}.log .u{background:var(--gold);color:#1a120d;align-self:flex-end}
+.qs{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 14px}.qs button{font:13px 'DM Sans';padding:7px 12px;border-radius:100px;border:1px solid #5a4632;background:none;color:var(--ink);cursor:pointer}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.plate{max-width:300px}.chat{display:none}}
+</style></head><body>
+<div class="demo">Demo website by Srabon · AI website development</div>
+<nav><b>Bistro<i>.</i>Dhaka</b><a class="btn" href="#menu">Book a table</a></nav>
+<section class="hero"><div><h1>Slow-cooked <em>flavour</em>, served fresh.</h1><p>Modern Bangladeshi kitchen in Gulshan. Ask our AI waiter what to order tonight.</p><a class="cta" href="#menu">View menu</a></div><div class="plate"></div></section>
+<section class="menu" id="menu"><h2>Tonight's menu</h2><div class="tabs" id="tabs"></div><div class="items" id="items"></div></section>
+<div class="chat"><h4>AI Waiter · ask me anything</h4><div class="log" id="log"><div class="b">Hi! Hungry? Tell me what you feel like.</div></div><div class="qs" id="qs"></div></div>
+<script>
+const M={Mains:[["Kacchi Biryani","Mutton, aged basmati, saffron","৳650"],["Beef Bhuna","Slow-cooked, mustard oil","৳520"],["Ilish Paturi","Hilsa in banana leaf","৳780"]],Starters:[["Fuchka Platter","Tamarind water, chickpeas","৳220"],["Chicken Chaap","Charcoal grilled","৳340"]],Desserts:[["Mishti Doi","Clay-pot sweet yogurt","৳160"],["Pitha Trio","Seasonal winter pitha","৳240"]]};
+const tabs=document.getElementById('tabs'),items=document.getElementById('items');
+function show(k){tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.textContent===k));items.innerHTML=M[k].map(([n,d,p])=>`<div class="item"><div><h3>${n}</h3><p>${d}</p></div><b>${p}</b></div>`).join('')}
+tabs.innerHTML=Object.keys(M).map(k=>`<button>${k}</button>`).join('');tabs.onclick=e=>e.target.tagName==='BUTTON'&&show(e.target.textContent);show('Mains');
+const A={"Something spicy":"Try the Beef Bhuna, our spiciest dish. Pair it with Mishti Doi to cool down!","Vegetarian?":"The Fuchka Platter and Pitha Trio are fully vegetarian.","Best seller":"Kacchi Biryani, by far. It sells out by 9pm!","Book a table":"Done (demo)! In a real site this would book instantly and send you an SMS."};
+const qs=document.getElementById('qs'),log=document.getElementById('log');qs.innerHTML=Object.keys(A).map(q=>`<button>${q}</button>`).join('');
+qs.onclick=e=>{if(e.target.tagName!=='BUTTON')return;const q=e.target.textContent;log.insertAdjacentHTML('beforeend',`<div class="u">${q}</div>`);setTimeout(()=>{log.insertAdjacentHTML('beforeend',`<div class="b">${A[q]}</div>`);log.scrollTop=1e5},600);log.scrollTop=1e5};
+</script></body></html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Noor Studio · Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#f4efe9;--ink:#1d1a17;--muted:#7a7068;--rose:#c4746a;--sage:#8f9d84}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}body{background:var(--bg);color:var(--ink);font:16px/1.6 'Jost',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;line-height:1}
+.demo{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:6px;letter-spacing:.02em}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;border-bottom:1px solid #ddd3c8}
+nav b{font-family:'Cormorant Garamond';font-size:30px;letter-spacing:.06em}
+.cart{position:relative;font-size:15px}.cart span{position:absolute;top:-8px;right:-14px;background:var(--rose);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.cart span.bump{transform:scale(1.4)}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:70vh}
+.hero .t{padding:8vw 5vw;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(52px,7vw,104px)}.hero h1 i{color:var(--rose)}
+.hero p{color:var(--muted);margin:20px 0 28px;max-width:380px}
+.hero a{align-self:flex-start;padding:15px 30px;background:var(--ink);color:#fff;text-decoration:none;letter-spacing:.08em;font-size:14px}
+.art{background:linear-gradient(160deg,#e6c9bd,#c4746a);position:relative;overflow:hidden}
+.art::before{content:'';position:absolute;left:30%;top:14%;width:40%;height:80%;border-radius:200px 200px 0 0;background:linear-gradient(#f4efe9,#e9ddd2);box-shadow:20px 20px 0 #8f9d84}
+.art::after{content:'New Eid edit';position:absolute;bottom:24px;right:24px;background:#fff;padding:8px 16px;font-size:13px}
+.grid{padding:70px 5vw}.grid h2{font-size:48px;margin-bottom:26px}
+.ps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.p .img{aspect-ratio:3/4;margin-bottom:12px;position:relative;overflow:hidden}
+.p .img div{position:absolute;inset:16% 24% 0;border-radius:120px 120px 0 0;transition:transform .5s}
+.p:hover .img div{transform:translateY(-8px) scale(1.03)}
+.p h3{font-size:22px}.p small{color:var(--muted)}
+.p button{margin-top:8px;width:100%;padding:11px;border:1px solid var(--ink);background:none;font:500 14px 'Jost';cursor:pointer;transition:background .25s,color .25s}
+.p button:hover{background:var(--ink);color:#fff}
+.ai{margin:0 5vw 70px;padding:34px;background:#fff;display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center}
+.ai h2{font-size:40px}.ai input{width:100%;padding:14px;border:1px solid #ddd3c8;font:16px 'Jost'}.ai .out{margin-top:12px;color:var(--muted);min-height:48px}
+@media(max-width:800px){.hero,.ai{grid-template-columns:1fr}.art{min-height:340px}.ps{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="demo">Demo e-commerce website by Srabon · AI website development</div>
+<nav><b>NOOR</b><div class="cart">Bag <span id="c">0</span></div></nav>
+<section class="hero"><div class="t"><h1>Wear the <i>light</i> of Eid.</h1><p>Handwoven cotton and silk, made in Bangladesh. Free delivery inside Dhaka.</p><a href="#shop">SHOP THE EDIT</a></div><div class="art"></div></section>
+<section class="grid" id="shop"><h2>Bestsellers</h2><div class="ps" id="ps"></div></section>
+<section class="ai"><div><h2>AI stylist</h2><p style="color:var(--muted)">Tell us the occasion. Our AI picks the outfit.</p></div><div><input id="q" placeholder="e.g. wedding, office, Eid dinner"/><p class="out" id="out">Try typing "wedding".</p></div></section>
+<script>
+const P=[["Rose Jamdani Saree","৳8,500","#e2b4a8"],["Sage Cotton Kurti","৳2,200","#b7c2ad"],["Ivory Silk Panjabi","৳4,900","#efe4d4"],["Indigo Three-piece","৳3,600","#8d97b5"]];
+document.getElementById('ps').innerHTML=P.map(([n,p,c])=>`<div class="p"><div class="img" style="background:${c}33"><div style="background:${c}"></div></div><h3>${n}</h3><small>${p}</small><button>Add to bag</button></div>`).join('');
+let n=0;const c=document.getElementById('c');document.getElementById('ps').onclick=e=>{if(e.target.tagName!=='BUTTON')return;c.textContent=++n;c.classList.add('bump');setTimeout(()=>c.classList.remove('bump'),300);e.target.textContent='Added ✓'};
+const S={wedding:"Rose Jamdani Saree with gold jewellery. Elegant and photo-ready.",office:"Sage Cotton Kurti: breathable, smart and easy all day.",eid:"Ivory Silk Panjabi for him, Indigo Three-piece for her.",party:"Indigo Three-piece with statement earrings."};
+document.getElementById('q').oninput=e=>{const v=e.target.value.toLowerCase();const k=Object.keys(S).find(k=>v.includes(k));document.getElementById('out').textContent=k?'✨ '+S[k]:(v?'Thinking… try wedding, office, eid or party.':'Try typing "wedding".')};
+</script></body></html>
