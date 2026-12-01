@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://srabonsimplynius-cpu.github.io/shimanto-jisan-srabon/sitemap.xml
